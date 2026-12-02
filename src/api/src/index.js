@@ -4,6 +4,7 @@ const express = require("express");
 const os = require("os");
 const pool = require("./db");
 const dominio = require("./dominio.json");
+const { prepararLiquidacion, validarPeriodo } = require("./liquidaciones");
 
 const app = express();
 app.use(express.json());
@@ -53,6 +54,22 @@ app.get("/api/registros", async (req, res) => {
       ORDER BY r.id DESC LIMIT 15`
   );
   res.json(rows);
+});
+
+app.post("/api/liquidaciones", async (req, res) => {
+  const { desde, hasta } = req.body || {};
+  const errorPeriodo = validarPeriodo(desde, hasta);
+  if (errorPeriodo) {
+    return res.status(400).json({ error: errorPeriodo });
+  }
+
+  try {
+    const resultado = await prepararLiquidacion(pool, desde, hasta);
+    return res.status(resultado.reutilizada ? 200 : 201).json(resultado);
+  } catch (error) {
+    console.error("No se pudo preparar la liquidación:", error);
+    return res.status(500).json({ error: "No se pudo preparar la liquidación" });
+  }
 });
 
 // Escritura critica: todo dentro de una transaccion
