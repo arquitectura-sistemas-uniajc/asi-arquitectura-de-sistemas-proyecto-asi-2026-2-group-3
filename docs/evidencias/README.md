@@ -1,0 +1,13 @@
+# Evidencias pendientes
+
+Este directorio contiene la lista de evidencias que se deben capturar durante las pruebas. No se agregan capturas de ejemplo como si fueran resultados reales.
+
+| ID | Evidencia | Criterio |
+|---|---|---|
+| E-01 | Aplicación local y `/api/health` | Frontend accesible por Nginx y API saludable |
+| E-02 | Aislamiento de red local | La ruta por proxy funciona; no hay puertos directos publicados para API ni PostgreSQL |
+| E-03 | Prueba de carga | 200 consultas concurrentes durante el lote; adjuntar herramienta, configuración, latencias y errores |
+| E-04 | Recuperación de liquidación | Forzar un fallo parcial, reintentar el mismo periodo y demostrar que no se duplican pagos |
+| E-05 | Auditoría de asistencia | Mostrar actor, fecha/hora, valor anterior, valor nuevo y justificación de una corrección |
+
+Cada evidencia debe incluir el escenario, la fecha, los comandos o configuración usados y el resultado observado. No incluir archivos `.env`, claves privadas ni credenciales.
