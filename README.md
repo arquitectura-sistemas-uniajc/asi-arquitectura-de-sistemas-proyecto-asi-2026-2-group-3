@@ -2,7 +2,7 @@
 
 NóminaU es un proyecto académico de nómina y control de asistencia. El objetivo del diseño es permitir que los empleados consulten sus horas mientras se procesa el cierre quincenal de nómina, y que ese proceso pueda recuperarse sin duplicar pagos.
 
-> **Estado:** el código actual es una base funcional para registrar asistencias y consultar horas. No implementa todavía la liquidación de nómina, la recuperación idempotente de lotes, la auditoría de cambios ni las integraciones con bancos o correo. Los requisitos pendientes están en [docs/rnf.md](docs/rnf.md).
+> **Estado:** el código registra asistencias y prepara un snapshot idempotente de horas por periodo. No calcula salarios, no ejecuta ni envía pagos y no implementa todavía la recuperación de pagos parciales, la auditoría de cambios ni las integraciones con bancos o correo. Los requisitos pendientes están en [docs/rnf.md](docs/rnf.md).
 
 ## Arquitectura actual
 
@@ -32,6 +32,12 @@ docker compose down
 
 `docker compose down -v` también elimina el volumen con los datos locales de PostgreSQL.
 
+En una base de datos que ya tenga un volumen creado antes de agregar la migración, el inicializador de PostgreSQL no la ejecuta automáticamente. Después de levantar el servicio `db`, aplícala una vez con:
+
+```powershell
+docker compose exec -T db psql -U app -d nominau -f /docker-entrypoint-initdb.d/002_liquidaciones_idempotentes.sql
+```
+
 ## API disponible
 
 | Método | Ruta | Uso |
@@ -42,6 +48,9 @@ docker compose down
 | `GET` | `/api/resumen` | Totales de empleados, horas y registros |
 | `GET` | `/api/registros` | Registros recientes de asistencia |
 | `POST` | `/api/registros` | Registrar una asistencia |
+| `POST` | `/api/liquidaciones` | Preparar o recuperar el snapshot de horas de un periodo |
+
+`POST /api/liquidaciones` recibe `desde` y `hasta` en formato `YYYY-MM-DD`. Repetir el mismo periodo devuelve el lote existente y no recalcula su snapshot. Esta operación no calcula salarios ni envía pagos.
 
 ## Estructura
 

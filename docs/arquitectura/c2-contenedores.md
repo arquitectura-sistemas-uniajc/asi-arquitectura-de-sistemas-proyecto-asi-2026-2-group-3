@@ -26,4 +26,4 @@ flowchart LR
 
 Solo `proxy` declara `ports`. La API y PostgreSQL no publican puertos al host. El volumen `datos` conserva los datos de PostgreSQL; `src/db/init.sql` se monta como inicializador de la base.
 
-La liquidación por lotes, el aislamiento de lecturas, la auditoría y las integraciones externas no están representados como contenedores porque aún no están implementados. Los requisitos que debe cubrir la arquitectura están en [docs/rnf.md](../rnf.md).
+La preparación del snapshot se ejecuta dentro de la API y PostgreSQL; no hay un worker separado. El cálculo monetario por lotes, la recuperación de pagos, el aislamiento de lecturas, la auditoría y las integraciones externas no están implementados. Los requisitos que debe cubrir la arquitectura están en [docs/rnf.md](../rnf.md).

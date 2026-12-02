@@ -25,8 +25,9 @@ El sistema interactúa con tres usuarios principales:
 ### 2. Si el proceso falla a la mitad, ¿qué pasa? ¿Se puede volver a ejecutar sin duplicar pagos?
 **Requisito:** El cálculo debe ser exacto y el proceso debe poder reanudarse de forma segura. Se debe poder volver a ejecutar un periodo sin duplicar pagos.
 
-*   **Mecanismo por diseñar:** Definir una clave de idempotencia por periodo y empleado, y un estado persistente por cada empleado procesado. La transacción de cada pago debe permitir reintentar el trabajo pendiente sin duplicar lo ya confirmado.
-*   **Demostración:** Forzar un fallo a mitad de un lote, reejecutar el mismo periodo y verificar que los empleados completados no reciban pagos duplicados.
+*   **Avance del prototipo:** Se puede preparar una sola vez un snapshot de horas por periodo; repetir la solicitud devuelve el mismo lote y no recalcula sus horas. Este avance no calcula ni registra pagos.
+*   **Pendiente:** Definir una clave de idempotencia por pago y empleado, y un estado persistente por cada empleado procesado. La transacción de cada pago debe permitir reintentar el trabajo pendiente sin duplicar lo ya confirmado.
+*   **Demostración pendiente:** Forzar un fallo a mitad de un lote de pagos, reejecutar el mismo periodo y verificar que los empleados completados no reciban pagos duplicados.
 
 ### 3. ¿Cómo auditan quién modificó un registro de asistencia y cuándo?
 **Requisito:** Dado que la liquidación depende de la exactitud del cálculo de horas, cualquier alteración en la asistencia (por ejemplo, correcciones manuales del jefe de personal) debe ser trazable.
