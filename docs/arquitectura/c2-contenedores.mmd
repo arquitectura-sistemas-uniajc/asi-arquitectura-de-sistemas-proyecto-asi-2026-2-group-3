@@ -1,0 +1,44 @@
+%% C4 Nivel 2 - Diagrama de Contenedores · NóminaU
+%% Sin caja "Docker" (Docker va en el diagrama de despliegue).
+%% Tecnología en cada caja y qué viaja + protocolo en cada flecha.
+
+flowchart TB
+    classDef persona fill:#ede9fe,stroke:#6d28d9,stroke-width:2px,color:#1e1b4b
+    classDef frontend fill:#ddd6fe,stroke:#5b21b6,stroke-width:2px,color:#1e1b4b
+    classDef proxy fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px,color:#1e3a8a
+    classDef backend fill:#e0e7ff,stroke:#3730a3,stroke-width:2px,color:#1e1b4b
+    classDef worker fill:#fef3c7,stroke:#b45309,stroke-width:2px,stroke-dasharray: 5 5,color:#78350f
+    classDef db fill:#dcfce7,stroke:#15803d,stroke-width:2px,color:#14532d
+    classDef externo fill:#f1f5f9,stroke:#475569,stroke-width:2px,color:#0f172a
+
+    Empleado["<b>Empleado</b><br/>[Persona · Navegador]"]:::persona
+    Jefe["<b>Jefe de personal</b><br/>[Persona · Navegador]"]:::persona
+    Contador["<b>Contador</b><br/>[Persona · Navegador]"]:::persona
+
+    subgraph NominaU["Sistema NóminaU (Límite de Contenedores de Software)"]
+        Web["<b>Aplicación Web SPA</b><br/>[HTML5, CSS3, Vanilla JS]<br/>Tabla de empleados, formulario de<br/>asistencia y lista de últimos registros"]:::frontend
+
+        Proxy["<b>Reverse Proxy y Servidor Web</b><br/>[Nginx 1.27 Alpine]<br/>Único punto de entrada público.<br/>Sirve estáticos y enruta /api/*"]:::proxy
+
+        API["<b>API REST de Nómina y Asistencia</b><br/>[Node.js 24 LTS + Express 5]<br/>Expone /api/health, /api/info, /api/items,<br/>/api/resumen y /api/registros (ACID)"]:::backend
+
+        Worker["<b>Worker de Liquidación Quincenal</b><br/>[Node.js 24 · Proceso Batch Asíncrono]<br/>Diseño del reto (ADR-002): procesa micro-lotes<br/>idempotentes sin bloquear asistencia diaria"]:::worker
+
+        DB[("<b>Base de Datos Relacional</b><br/>[PostgreSQL 17 Alpine]<br/>Tablas items, registros, control de<br/>liquidación y auditoría inmutable")]:::db
+    end
+
+    Correo["<b>Servicio de Correo</b><br/>[Sistema Externo · SMTP]"]:::externo
+    Banco["<b>Sistema Financiero / Banco</b><br/>[Sistema Externo · Dispersión]"]:::externo
+
+    Empleado -- "Consulta horas y registra asistencia<br/>[Interacción UI · Navegador]" --> Web
+    Jefe -- "Registra novedades y gestiona personal<br/>[Interacción UI · Navegador]" --> Web
+    Contador -- "Inicia corte quincenal y revisa totales<br/>[Interacción UI · Navegador]" --> Web
+
+    Web -- "Solicita HTML/CSS/JS y consume /api/*<br/>[HTTP/1.1 · TCP 80 · JSON]" --> Proxy
+    Proxy -- "Reenvía peticiones /api/*<br/>[HTTP/1.1 · TCP 3000 · REST JSON]" --> API
+    API -- "Lee empleados/resúmenes y guarda<br/>asistencias ACID [TCP 5432 · PostgreSQL Wire]" --> DB
+    API -- "Encola solicitud de corte quincenal<br/>[TCP 5432 · Tabla de control / Cola]" --> DB
+    Worker -- "Lee micro-lotes PENDIENTE y actualiza<br/>estado COMPLETADO [TCP 5432 · PostgreSQL Wire]" --> DB
+
+    Worker -- "Envía desprendibles de pago<br/>[SMTP/TLS · TCP 587]" --> Correo
+    Worker -- "Envía dispersión con clave idempotente<br/>[HTTPS/TLS 1.3 · TCP 443]" --> Banco
