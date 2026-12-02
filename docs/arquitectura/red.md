@@ -6,18 +6,20 @@ Este documento define la topología de red en AWS (`us-east-2`) y la segmentaci�
 
 ![Diagrama de Red de NóminaU](red.png)
 
-*Archivo fuente del diagrama:* [red.mmd](red.mmd)
+*Archivo fuente editable draw.io:* [red.drawio](red.drawio) *(copia editable incrustada en `red.png`)*
 
 ---
 
-## 1. VPC y Subredes (AWS `us-east-2`)
+## 1. VPC y Subredes (AWS `us-east-2` — Recursos Reales Activos)
 
-| Recurso | Nombre en AWS | CIDR / Valor | Zona (AZ) | IPv4 pública automática | Rol en la arquitectura |
+| Recurso | Nombre / ID en AWS | CIDR / Valor | Zona (AZ) | IPv4 pública automática | Rol en la arquitectura |
 |---|---|---|---|---|---|
-| **VPC** | `nominau-vpc` | `10.0.0.0/16` | Región `us-east-2` | N/A | Red privada virtual aislada del proyecto NóminaU (65.536 direcciones). |
-| **Subred Pública** | `nominau-subnet-public1-us-east-2a` | `10.0.1.0/24` *(o `10.0.0.0/20` si se deja por defecto)* | `us-east-2a` | **Habilitada** (`Enable`) | Aloja la instancia EC2 `nominau-web` (`t3.micro`) que expone únicamente Nginx en puerto 80. |
-| **Subred Privada** | `nominau-subnet-private1-us-east-2a` | `10.0.2.0/24` *(o `10.0.128.0/20` si se deja por defecto)* | `us-east-2a` | **Deshabilitada** (`Disable`) | Reservada para capa de datos/servicios privados futuros (ej. RDS o réplica de lectura) sin ruta hacia Internet. |
-| **Internet Gateway** | `nominau-igw` | Adjunto a `nominau-vpc` | Región `us-east-2` | N/A | Puerta de enlace entre Internet y la subred pública. |
+| **VPC** | `nominau-vpc` (`vpc-0b7ec1c0d3373e364`) | `10.0.0.0/16` | Región `us-east-2` | N/A | Red privada virtual aislada del proyecto NóminaU (65.536 direcciones). |
+| **Subred Pública** | `nominau-subnet-public1-us-east-2a` (`subnet-011e00227f6689f62`) | `10.0.1.0/24` | `us-east-2a` | **Habilitada** (`Enable`) | Aloja la instancia EC2 `nominau-web` (`i-02dac7f25884f25ac`, `t3.micro`, IP privada `10.0.1.178`) que expone únicamente Nginx en puerto 80. |
+| **Subred Privada** | `nominau-subnet-private1-us-east-2a` (`subnet-0339454e8c32747fd`) | `10.0.2.0/24` | `us-east-2a` | **Deshabilitada** (`Disable`) | Reservada para capa de datos/servicios privados futuros (ej. RDS o réplica de lectura) sin ruta hacia Internet. |
+| **Internet Gateway** | `nominau-igw` (`igw-061381dbe66200e02`) | Adjunto a `vpc-0b7ec1c0d3373e364` | Región `us-east-2` | N/A | Puerta de enlace entre Internet y la subred pública. |
+| **Tablas de Rutas** | `nominau-rtb-public` (`rtb-0933f32bce6f33ec1`) / `nominau-rtb-private1-us-east-2a` (`rtb-0466bdd63c09a1ef1`) | Pública: `0.0.0.0/0 → igw`; Privada: solo `local` | `us-east-2a` | N/A | Separa estrictamente la conectividad pública de la zona privada. |
+| **Security Group** | `nominau-web-sg` / tag `sg-nominau-web` (`sg-0e900249bbacedbb0`) | Solo TCP `80` (`0.0.0.0/0`) y TCP `22` (`186.27.151.18/32`) | Región `us-east-2` | N/A | Firewall stateful perimetral de EC2; bloquea `3000` y `5432`. |
 | **NAT Gateway** | **Ninguno (`None`)** | N/A | N/A | N/A | Omitido intencionalmente para evitar cargos por hora (~$32 USD/mes) y cumplir [RNF-08](../rnf.md). |
 
 ---

@@ -1,0 +1,76 @@
+<mxfile host="app.diagrams.net" modified="2026-12-01T23:00:00.000Z" agent="Antigravity-UNIAJC" version="24.7.17" type="device">
+  <diagram id="c3-componentes" name="C4 Nivel 3 - Componentes API REST">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="&lt;b&gt;Reverse Proxy y Servidor Web&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Nginx 1.27 Alpine · infra/nginx/nginx.conf]&lt;/i&gt;&lt;br/&gt;&lt;span style=&#x27;font-size:11px&#x27;&gt;Reenvía peticiones /api/* hacia api:3000.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;strokeWidth=2;fontColor=#1e3a8a;fontSize=12;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="540" y="40" width="420" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Contenedor: API REST de Nómina y Asistencia [Node.js 24 LTS + Express 5 · Puerto 3000]" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#ffffff;strokeColor=#3730a3;strokeWidth=2;fontColor=#1e1b4b;fontSize=12;fontStyle=1;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="195" width="1440" height="560" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="&lt;b&gt;Enrutador HTTP y Middleware JSON&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Express 5 · express.json() · src/api/src/index.js]&lt;/i&gt;&lt;br/&gt;&lt;span style=&#x27;font-size:11px&#x27;&gt;Despacha /health y /api/*, parsea JSON y estandariza códigos HTTP.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#5b21b6;strokeWidth=2;fontColor=#1e1b4b;fontSize=12;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="490" y="235" width="520" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="&lt;b&gt;Controlador Salud y Dominio&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Express Handler · index.js]&lt;/i&gt;&lt;br/&gt;&lt;span style=&#x27;font-size:11px&#x27;&gt;GET /health, /api/health (SELECT 1 + hostname) y /api/info.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#3730a3;strokeWidth=2;fontColor=#1e1b4b;fontSize=12;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="70" y="405" width="310" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="&lt;b&gt;Controlador de Consultas&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Express Handler · index.js]&lt;/i&gt;&lt;br/&gt;&lt;span style=&#x27;font-size:11px&#x27;&gt;GET /api/items, /api/resumen, /api/registros. Lectura no bloqueante.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#3730a3;strokeWidth=2;fontColor=#1e1b4b;fontSize=12;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="405" y="405" width="320" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="&lt;b&gt;Controlador Transaccional Asistencia&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Express Handler · POST /api/registros]&lt;/i&gt;&lt;br/&gt;&lt;span style=&#x27;font-size:11px&#x27;&gt;Valida entrada y ejecuta BEGIN/UPDATE/INSERT/COMMIT o ROLLBACK.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#3730a3;strokeWidth=2;fontColor=#1e1b4b;fontSize=12;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="755" y="405" width="335" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="&lt;b&gt;Servicio Liquidación Idempotente y Auditoría&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[src/api/src/liquidaciones.js · ADR-0002/0004]&lt;/i&gt;&lt;br/&gt;&lt;span style=&#x27;font-size:11px&#x27;&gt;POST /api/liquidaciones (snapshot idempotente por periodo) + diseño Audit Trail.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#b45309;strokeWidth=2;fontColor=#78350f;fontSize=12;spacing=8;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="405" width="335" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="&lt;b&gt;Configuración de Dominio&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[JSON estático · src/api/src/dominio.json]&lt;/i&gt;&lt;br/&gt;&lt;span style=&#x27;font-size:11px&#x27;&gt;Reglas de NóminaU (modo sumar_monto, textos y etiquetas).&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#475569;strokeWidth=2;fontColor=#0f172a;fontSize=12;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="100" y="620" width="380" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="&lt;b&gt;Pool de Conexiones PostgreSQL&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[node-postgres pg.Pool · src/api/src/db.js]&lt;/i&gt;&lt;br/&gt;&lt;span style=&#x27;font-size:11px&#x27;&gt;Gestiona conexiones vía DATABASE_URL (12-Factor III) y pool.connect() ACID.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#15803d;strokeWidth=2;fontColor=#14532d;fontSize=12;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="680" y="620" width="560" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="&lt;b&gt;Base de Datos Relacional&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[PostgreSQL 17 Alpine · Host db · :5432]&lt;/i&gt;&lt;br/&gt;&lt;span style=&#x27;font-size:11px&#x27;&gt;Tablas items, registros, liquidaciones_lote/detalle y auditoria_asistencia.&lt;/span&gt;" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=14;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;strokeWidth=2;fontColor=#14532d;fontSize=12;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="670" y="815" width="580" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="&lt;b&gt;Reenvía peticiones REST /api/*&lt;/b&gt;&lt;br/&gt;[HTTP/1.1 · TCP 3000 · JSON]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1d4ed8;strokeWidth=2;fontColor=#0f172a;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="2" target="4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="&lt;b&gt;GET /health, /info&lt;/b&gt;&lt;br/&gt;[Llamada JS]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#0f172a;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="4" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="&lt;b&gt;GET /items, /resumen, /registros&lt;/b&gt;&lt;br/&gt;[Llamada JS]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#0f172a;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="4" target="6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="&lt;b&gt;POST /api/registros&lt;/b&gt;&lt;br/&gt;[Llamada JS]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#0f172a;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="4" target="7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="&lt;b&gt;POST /api/liquidaciones&lt;/b&gt;&lt;br/&gt;[Llamada JS]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b45309;strokeWidth=2;fontColor=#0f172a;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="4" target="8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="&lt;b&gt;Lee textos&lt;/b&gt;&lt;br/&gt;[require JSON]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#0f172a;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="5" target="9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="&lt;b&gt;Consulta reglas&lt;/b&gt;&lt;br/&gt;[require JSON]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#0f172a;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="7" target="9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="&lt;b&gt;SELECT 1&lt;/b&gt;&lt;br/&gt;[async pg.Pool]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#15803d;strokeWidth=2;fontColor=#0f172a;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="5" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="&lt;b&gt;SELECT SQL&lt;/b&gt;&lt;br/&gt;[async pg.Pool]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#15803d;strokeWidth=2;fontColor=#0f172a;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="6" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="&lt;b&gt;ACID BEGIN/COMMIT&lt;/b&gt;&lt;br/&gt;[pool.connect()]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#15803d;strokeWidth=2;fontColor=#0f172a;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="7" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="&lt;b&gt;Snapshot idempotente&lt;/b&gt;&lt;br/&gt;[pool.connect()]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b45309;strokeWidth=2;fontColor=#0f172a;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="8" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="&lt;b&gt;Consultas SQL parametrizadas&lt;/b&gt;&lt;br/&gt;[TCP 5432 · PostgreSQL Wire]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#15803d;strokeWidth=2;fontColor=#0f172a;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="10" target="11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

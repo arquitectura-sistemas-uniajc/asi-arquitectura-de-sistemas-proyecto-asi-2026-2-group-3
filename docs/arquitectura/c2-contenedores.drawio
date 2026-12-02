@@ -1,0 +1,70 @@
+<mxfile host="app.diagrams.net" modified="2026-12-01T23:00:00.000Z" agent="Antigravity-UNIAJC" version="24.7.17" type="device">
+  <diagram id="c2-contenedores" name="C4 Nivel 2 - Contenedores NominaU">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="&lt;b&gt;Empleado (200)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Persona · Navegador Web]&lt;/i&gt;&lt;br/&gt;&lt;span style=&#x27;font-size:11px&#x27;&gt;Consulta horas y asistencias.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#7c3aed;strokeWidth=2;fontColor=#1e1b4b;fontSize=12;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="110" y="40" width="290" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="&lt;b&gt;Jefe de personal&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Persona · Navegador Web]&lt;/i&gt;&lt;br/&gt;&lt;span style=&#x27;font-size:11px&#x27;&gt;Registra asistencia y novedades.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#7c3aed;strokeWidth=2;fontColor=#1e1b4b;fontSize=12;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="580" y="40" width="290" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="&lt;b&gt;Contador&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Persona · Navegador Web]&lt;/i&gt;&lt;br/&gt;&lt;span style=&#x27;font-size:11px&#x27;&gt;Ejecuta liquidación quincenal.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#7c3aed;strokeWidth=2;fontColor=#1e1b4b;fontSize=12;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="40" width="290" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="Límite del Sistema: NóminaU (Contenedores de Software — sin infraestructura Docker/EC2)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacingLeft=12;spacingTop=8;fillColor=#ffffff;strokeColor=#6a4c93;strokeWidth=2;fontColor=#1e1b4b;fontSize=12;fontStyle=1;dashed=1;dashPattern=8 4;" vertex="1" parent="1">
+          <mxGeometry x="40" y="190" width="1400" height="530" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="&lt;b&gt;Aplicación Web SPA&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[HTML5, CSS3, Vanilla JS · src/web/]&lt;/i&gt;&lt;br/&gt;&lt;span style=&#x27;font-size:11px&#x27;&gt;Tabla de empleados, KPIs, formulario de asistencia y últimos registros.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#6d28d9;strokeWidth=2;fontColor=#1e1b4b;fontSize=12;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="80" y="245" width="310" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="&lt;b&gt;Reverse Proxy y Servidor Web&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Nginx 1.27 Alpine · nginx.conf]&lt;/i&gt;&lt;br/&gt;&lt;span style=&#x27;font-size:11px&#x27;&gt;Único punto de entrada (:80). Sirve estáticos y enruta /api/*.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1d4ed8;strokeWidth=2;fontColor=#1e3a8a;fontSize=12;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="560" y="245" width="320" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="&lt;b&gt;API REST de Nómina y Asistencia&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Node.js 24 LTS + Express 5 · :3000]&lt;/i&gt;&lt;br/&gt;&lt;span style=&#x27;font-size:11px&#x27;&gt;/api/health, /api/info, /api/items, /api/resumen, /api/registros (ACID), /api/liquidaciones.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eef2ff;strokeColor=#3730a3;strokeWidth=2;fontColor=#1e1b4b;fontSize=12;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="245" width="340" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="&lt;b&gt;Worker de Liquidación Quincenal&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Node.js 24 · Proceso Batch Asíncrono — ADR-0002]&lt;/i&gt;&lt;br/&gt;&lt;span style=&#x27;font-size:11px&#x27;&gt;Procesa micro-lotes idempotentes sin bloquear la asistencia diaria.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#b45309;strokeWidth=2;fontColor=#78350f;fontSize=12;spacing=8;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="110" y="500" width="410" height="155" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="&lt;b&gt;Base de Datos Relacional&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[PostgreSQL 17 Alpine · :5432 · Sin acceso público]&lt;/i&gt;&lt;br/&gt;&lt;span style=&#x27;font-size:11px&#x27;&gt;Tablas items, registros, liquidaciones idempotentes y auditoria_asistencia.&lt;/span&gt;" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=14;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#15803d;strokeWidth=2;fontColor=#14532d;fontSize=12;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="880" y="495" width="460" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="&lt;b&gt;Servicio de Correo Corporativo&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Sistema Externo · SMTP / TLS]&lt;/i&gt;&lt;br/&gt;&lt;span style=&#x27;font-size:11px&#x27;&gt;Entrega desprendibles y alertas.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#475569;strokeWidth=2;fontColor=#0f172a;fontSize=12;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="140" y="790" width="420" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="&lt;b&gt;Sistema Financiero / Banco&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Sistema Externo · API HTTPS / SFTP]&lt;/i&gt;&lt;br/&gt;&lt;span style=&#x27;font-size:11px&#x27;&gt;Dispersión bancaria con clave idempotente.&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#475569;strokeWidth=2;fontColor=#0f172a;fontSize=12;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="890" y="790" width="420" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="&lt;b&gt;Usa interfaz web&lt;/b&gt;&lt;br/&gt;[Navegador · HTTP/HTTPS]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#0f172a;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="2" target="6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="&lt;b&gt;Registra asistencia&lt;/b&gt;&lt;br/&gt;[Navegador · HTTP/HTTPS]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#0f172a;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="3" target="6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="&lt;b&gt;Inicia corte quincenal&lt;/b&gt;&lt;br/&gt;[Navegador · HTTP/HTTPS]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#0f172a;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="4" target="6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="&lt;b&gt;Estáticos y /api/*&lt;/b&gt;&lt;br/&gt;[HTTP/1.1 · TCP 80 · JSON]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#1d4ed8;strokeWidth=2;fontColor=#0f172a;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="6" target="7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="&lt;b&gt;Proxy /api/*&lt;/b&gt;&lt;br/&gt;[HTTP/1.1 · TCP 3000]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3730a3;strokeWidth=2;fontColor=#0f172a;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="7" target="8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="&lt;b&gt;Consultas rápidas + ACID + snapshot&lt;/b&gt;&lt;br/&gt;[TCP 5432 · PostgreSQL Wire]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#15803d;strokeWidth=2;fontColor=#0f172a;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="8" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="&lt;b&gt;Lee micro-lotes y marca COMPLETADO&lt;/b&gt;&lt;br/&gt;[TCP 5432 · PostgreSQL Wire]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#b45309;strokeWidth=2;fontColor=#0f172a;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="9" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="&lt;b&gt;Desprendibles de pago&lt;/b&gt;&lt;br/&gt;[SMTP/TLS · TCP 587]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#0f172a;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="9" target="11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="&lt;b&gt;Dispersión idempotente&lt;/b&gt;&lt;br/&gt;[HTTPS/TLS 1.3 · TCP 443]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontColor=#0f172a;fontSize=11;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="9" target="12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
