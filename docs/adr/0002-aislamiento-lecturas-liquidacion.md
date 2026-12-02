@@ -21,4 +21,4 @@ No seleccionar todavía una alternativa. Primero definir el umbral de latencia a
 
 - No se afirma que el requisito de rendimiento esté implementado o aprobado.
 - La decisión se mantiene abierta hasta contar con mediciones y una propuesta revisada por el equipo.
-- La idempotencia y la recuperación del lote deben tratarse como requisitos independientes, incluso si se elige procesamiento asíncrono.
+- La preparación del snapshot por periodo ya es idempotente. La idempotencia y recuperación de pagos deben tratarse como requisitos independientes, incluso si se elige procesamiento asíncrono.
