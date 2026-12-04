@@ -1,0 +1,25 @@
+{
+  "grupo": 3,
+  "slug": "nominau",
+  "nombre": "NóminaU",
+  "dominio": "Nómina y control de asistencia",
+  "lema": "Liquidar la nómina sin frenar el registro de asistencia del día.",
+  "color": "#6a4c93",
+  "recurso": {
+    "plural": "Empleados",
+    "singular": "Empleado",
+    "nombre": "Empleado",
+    "detalle": "Cargo",
+    "categoria": "Área",
+    "cantidad": "Horas del mes"
+  },
+  "accion": {
+    "boton": "Registrar asistencia",
+    "plural": "Asistencias",
+    "persona": "Registrado por",
+    "modo": "sumar_monto",
+    "monto": "Horas trabajadas",
+    "unico": false,
+    "anonimo": false
+  }
+}
